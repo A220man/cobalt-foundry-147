@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.2.1 — work-in-progress checkpoint
+
+- Added integration tests for full stack (backend /api/shots → React ShotList)
+- Backend /api/shots endpoint confirmed with 5 recipe cards and schema validation
+- Health endpoint test passes
+- Shot data validation ensures Remotion pipeline consistency
+
 ## 1.2.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
