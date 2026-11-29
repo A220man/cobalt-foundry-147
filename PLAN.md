@@ -10,8 +10,12 @@ continue-implementation
 
 ### continue-implementation — Continue implementation and resolve known failures
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Run checks, fix failures, and implement the next planned feature
+
+Implementation: `app/main.py`, `frontend/src/ShotList.js`, `tests/test_integration.py`
+
+Tests: `tests/test_app.py`, `tests/test_integration.py`
 
