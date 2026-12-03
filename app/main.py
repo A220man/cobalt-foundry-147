@@ -52,6 +52,13 @@ SHOTS: List[Shot] = [
         "transition": "crane-rise-reveal",
         "theme": "pill-chip-slot-cycle-handled",
     },
+    {
+        "id": 6,
+        "title": "Outro Group Photo Launch",
+        "duration": 4,
+        "transition": "fade",
+        "theme": "outro-group-photo-launch",
+    },
 ]
 
 

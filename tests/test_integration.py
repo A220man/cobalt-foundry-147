@@ -20,7 +20,7 @@ def test_integration_full_stack():
     r = client.get('/api/shots')
     assert r.status_code == 200
     data = r.json()
-    assert len(data) == 5, f"Expected 5 shots, got {len(data)}"
+    assert len(data) == 6, f"Expected 6 shots, got {len(data)}"
 
     # Each shot has all required fields with correct types
     required_fields = {"id", "title", "duration", "transition", "theme"}

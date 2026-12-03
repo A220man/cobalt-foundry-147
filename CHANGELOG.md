@@ -1,8 +1,18 @@
 # Changelog
 
+## 1.4.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.3.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.3.1 — continued implementation
+
+- Added 6th shot ("Outro Group Photo Launch", theme "outro-group-photo-launch") to SHOTS list in app/main.py
+- Updated integration test (tests/test_integration.py) to expect 6 shots
+- All 4 tests pass (test_app.py and test_integration.py)
 
 ## 1.2.1 — work-in-progress checkpoint
 

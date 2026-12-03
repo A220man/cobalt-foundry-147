@@ -1,11 +1,11 @@
 # Cobalt Foundry 147 — Ryan Vo
 
-Current version: `1.3.0`.
+Current version: `1.4.0`.
 
 > Work in progress. This checkpoint may be incomplete or fail tests. See PLAN.md and STATUS.md before use.
 
 
-AI video skill for Claude Code & Codex — cinematic, editable product promos with Remotion.
+AI video skill for Claude Code & Codex — cinematic, editable product promos with Remotion (6 shot recipe cards)
 
 ## Installation
 
