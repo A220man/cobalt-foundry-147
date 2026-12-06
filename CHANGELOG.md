@@ -1,6 +1,19 @@
 # Changelog
 
+## 1.5.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.4.0 — work-in-progress checkpoint
+## 1.4.1 — continued implementation
+
+- Enhanced validate_shots() in app/main.py with boundary validation:
+  - Checks duration > 0 (prevents zero/negative durations in Remotion pipeline)
+  - Checks non-empty transition and theme strings
+- Added test_shots_boundary_validation() in tests/test_app.py
+  - Regression test for shot data boundary invariants
+- All 5 tests pass (4 original + 1 new boundary validation test)
+
 
 Partial code published for continued development. Known issues: STATUS.md.
 
