@@ -89,6 +89,19 @@ def validate_shots() -> None:
                     f"SHOTS[{i}]['{field}'] expected {expected_type.__name__}, "
                     f"got {type(shot[field]).__name__}"
                 )
+        # Boundary validation: ensure duration is positive and transition/theme are non-empty
+        if shot["duration"] <= 0:
+            raise ValueError(
+                f"SHOTS[{i}]['duration'] expected positive int, got {shot['duration']}"
+            )
+        if not shot.get("transition", ""):
+            raise ValueError(
+                f"SHOTS[{i}]['transition'] expected non-empty str"
+            )
+        if not shot.get("theme", ""):
+            raise ValueError(
+                f"SHOTS[{i}]['theme'] expected non-empty str"
+            )
 
 
 @app.get("/api/shots")
