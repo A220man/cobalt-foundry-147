@@ -102,6 +102,11 @@ def validate_shots() -> None:
             raise ValueError(
                 f"SHOTS[{i}]['theme'] expected non-empty str"
             )
+        # New: ensure id is positive (frontend ShotList expects positive ids)
+        if shot["id"] <= 0:
+            raise ValueError(
+                f"SHOTS[{i}]['id'] expected positive int, got {shot['id']}"
+            )
 
 
 @app.get("/api/shots")
