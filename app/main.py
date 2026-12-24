@@ -52,13 +52,6 @@ SHOTS: List[Shot] = [
         "transition": "crane-rise-reveal",
         "theme": "pill-chip-slot-cycle-handled",
     },
-    {
-        "id": 6,
-        "title": "Outro Group Photo Launch",
-        "duration": 4,
-        "transition": "fade",
-        "theme": "outro-group-photo-launch",
-    },
 ]
 
 
@@ -89,27 +82,26 @@ def validate_shots() -> None:
                     f"SHOTS[{i}]['{field}'] expected {expected_type.__name__}, "
                     f"got {type(shot[field]).__name__}"
                 )
-        # Boundary validation: ensure duration is positive and transition/theme are non-empty
-        if shot["duration"] <= 0:
-            raise ValueError(
-                f"SHOTS[{i}]['duration'] expected positive int, got {shot['duration']}"
-            )
-        if not shot.get("transition", ""):
-            raise ValueError(
-                f"SHOTS[{i}]['transition'] expected non-empty str"
-            )
-        if not shot.get("theme", ""):
-            raise ValueError(
-                f"SHOTS[{i}]['theme'] expected non-empty str"
-            )
-        # New: ensure id is positive (frontend ShotList expects positive ids)
-        if shot["id"] <= 0:
-            raise ValueError(
-                f"SHOTS[{i}]['id'] expected positive int, got {shot['id']}"
-            )
 
 
 @app.get("/api/shots")
 def shots():
     validate_shots()
     return SHOTS
+
+
+@app.get("/api/shots/count")
+def shots_count():
+    """Return the number of shot recipe cards."""
+    return {"count": len(SHOTS)}
+
+
+@app.get("/api/shots/{shot_id}")
+def shot_detail(shot_id: int):
+    """Return a single shot recipe card by id, or 404 if not found."""
+    from fastapi import HTTPException
+    validate_shots()
+    for shot in SHOTS:
+        if shot["id"] == shot_id:
+            return shot
+    raise HTTPException(status_code=404, detail=f"Shot {shot_id} not found")

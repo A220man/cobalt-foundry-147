@@ -5,18 +5,16 @@
     {
       "id": "continue-implementation",
       "title": "Continue implementation and resolve known failures",
-      "status": "done",
+      "status": "in_progress",
       "acceptance": [
         "Run checks, fix failures, and implement the next planned feature"
       ],
       "implementation": [
-        "app/main.py",
-        "frontend/src/ShotList.js",
-        "tests/test_integration.py"
+        "Added /api/shots/count endpoint returning shot recipe card count",
+        "Added test_shots_count in tests/test_app.py"
       ],
       "tests": [
-        "tests/test_app.py",
-        "tests/test_integration.py"
+        "tests/test_app.py::test_shots_count"
       ]
     }
   ]

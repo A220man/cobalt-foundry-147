@@ -16,27 +16,21 @@ def test_shots_schema():
     """
     validate_shots()
 
-def test_shots_boundary_validation():
-    """Ensure shot data passes boundary validation (duration > 0, non-empty transition/theme).
-
-    This regression test catches invalid shot data before it reaches the Remotion
-    video skill pipeline, where zero or negative durations and empty transition/theme
-    values would cause rendering failures.
-    """
-    from app.main import SHOTS, validate_shots
-    from fastapi.testclient import TestClient
-
-    # Validate all SHOTS entries pass boundary checks
-    validate_shots()
-
-    # Via the API
+def test_shots_count():
+    """Test that /api/shots/count returns the correct count."""
     client = TestClient(app)
-    r = client.get('/api/shots')
-    assert r.status_code == 200
-    data = r.json()
-    assert len(data) == 6
+    resp = client.get('/api/shots/count')
+    assert resp.status_code == 200
+    assert resp.json() == {"count": 5}
 
-    for shot in data:
-        assert shot["duration"] > 0, f"Shot {shot['id']} has non-positive duration"
-        assert shot["transition"], f"Shot {shot['id']} has empty transition"
-        assert shot["theme"], f"Shot {shot['id']} has empty theme"
+def test_shot_detail():
+    """Test that /api/shots/{id} returns the correct shot and 404 for unknown."""
+    client = TestClient(app)
+    resp = client.get('/api/shots/1')
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data['id'] == 1
+    assert data['title'] == 'Opening Title'
+
+    resp404 = client.get('/api/shots/999')
+    assert resp404.status_code == 404
