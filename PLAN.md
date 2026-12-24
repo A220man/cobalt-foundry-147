@@ -10,12 +10,12 @@ continue-implementation
 
 ### continue-implementation — Continue implementation and resolve known failures
 
-Status: done
+Status: in_progress
 
 Acceptance:
 - Run checks, fix failures, and implement the next planned feature
 
-Implementation: `app/main.py`, `frontend/src/ShotList.js`, `tests/test_integration.py`
+Implementation: `Added /api/shots/count endpoint returning shot recipe card count`, `Added test_shots_count in tests/test_app.py`
 
-Tests: `tests/test_app.py`, `tests/test_integration.py`
+Tests: `tests/test_app.py::test_shots_count`
 
