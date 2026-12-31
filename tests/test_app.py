@@ -34,3 +34,14 @@ def test_shot_detail():
 
     resp404 = client.get('/api/shots/999')
     assert resp404.status_code == 404
+
+def test_shots_themes():
+    """Test that /api/shots/themes returns the unique themes."""
+    client = TestClient(app)
+    resp = client.get('/api/shots/themes')
+    assert resp.status_code == 200
+    data = resp.json()
+    assert "themes" in data
+    assert len(data["themes"]) == 5  # 5 unique themes
+    assert "brand-ink-open" in data["themes"]
+    assert "depth-layer-moves" in data["themes"]

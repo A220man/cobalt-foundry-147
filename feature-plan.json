@@ -11,10 +11,13 @@
       ],
       "implementation": [
         "Added /api/shots/count endpoint returning shot recipe card count",
-        "Added test_shots_count in tests/test_app.py"
+        "Added test_shots_count in tests/test_app.py",
+        "Added /api/shots/themes endpoint returning unique themes",
+        "Added test_shots_themes in tests/test_app.py"
       ],
       "tests": [
-        "tests/test_app.py::test_shots_count"
+        "tests/test_app.py::test_shots_count",
+        "tests/test_app.py::test_shots_themes"
       ]
     }
   ]

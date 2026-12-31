@@ -1,8 +1,15 @@
 # Changelog
 
+## 1.9.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.8.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+- Added /api/shots/themes endpoint returning the unique themes among shot recipe cards
+- Added test_shots_themes test verifying endpoint returns 5 unique themes
 
 ## 1.3.0 — work-in-progress checkpoint
 
