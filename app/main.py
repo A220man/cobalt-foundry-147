@@ -96,6 +96,14 @@ def shots_count():
     return {"count": len(SHOTS)}
 
 
+@app.get("/api/shots/themes")
+def shots_themes():
+    """Return the unique themes among shot recipe cards."""
+    validate_shots()
+    themes = sorted(set(shot["theme"] for shot in SHOTS))
+    return {"themes": themes}
+
+
 @app.get("/api/shots/{shot_id}")
 def shot_detail(shot_id: int):
     """Return a single shot recipe card by id, or 404 if not found."""
